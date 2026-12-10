@@ -1,51 +1,294 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aniket Wakalkar · Full Stack Developer</title>
+    <meta name="description" content="Aniket Wakalkar is a Full Stack Developer who builds scalable web applications, REST APIs and real-time systems with Python, Node.js and React.">
+    <meta name="theme-color" content="#07070b">
+    <link rel="icon" href="img/profile.png">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <title>My Site</title>
+
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
+    <!-- 3D background scene -->
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-      <div class="container-fluid">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <div class="d-flex align-items-center ms-auto">
-            <h4 class="text-success me-3 mb-0" style="font-family: 'Georgia', sans-serif;">Aniket Wakallkar</h4>
-            <img src="img/profile.png" alt="Profile Picture" class="rounded-circle" style="height: 50px; width: 50px;">
+    <header class="nav" id="nav">
+      <a href="#top" class="brand">
+        <img src="img/profile.png" alt="Aniket Wakalkar">
+        <span>Aniket Wakalkar</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-sm primary" href="Aniket_Wakalkar_CV.pdf" download="Aniket_Wakalkar_CV">Download CV</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section id="top" class="hero">
+        <div class="hero-inner">
+          <p class="eyebrow reveal"><span class="dot"></span> Based in Nagpur, India</p>
+          <h1 class="reveal">
+            Aniket<br>
+            <span class="grad">Wakalkar</span>
+          </h1>
+          <p class="role reveal">Full Stack Developer building <span class="rotator" id="rotator">scalable web apps</span></p>
+          <p class="lead reveal">
+            3+ years shipping REST APIs, real-time systems and cloud deployments with
+            Python, Node.js and React.
+          </p>
+          <div class="cta reveal">
+            <a class="btn primary" href="#projects">See my work</a>
+            <a class="btn ghost" href="Aniket_Wakalkar_CV.pdf" download="Aniket_Wakalkar_CV">Download CV</a>
           </div>
         </div>
-      </div>
-    </nav>
+        <a href="#quote" class="scroll-hint" aria-label="Scroll down">
+          <span class="mouse"><span class="wheel"></span></span>
+        </a>
+      </section>
 
-    <!-- Main Content -->
-    <div class="container d-flex align-items-center justify-content-center" style="height: 88vh;">
-      <div class="row align-items-center bg-light p-4 rounded shadow" style="border-top: 1px solid black;">
-        <div class="col-md-3 text-center">
-          <img src="img/home.jpg" alt="Inspirational Image" class="img-fluid rounded mx-auto d-block" style="max-width: 80%; height: auto;">
+      <!-- Quote (kept exactly as written) -->
+      <section id="quote" class="section quote-section">
+        <div class="quote-card tilt reveal">
+          <div class="quote-glare"></div>
+          <div class="quote-img depth-2">
+            <img src="img/home.jpg" alt="Inspirational Image">
+          </div>
+          <div class="quote-body depth-1">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            <h4 class="quote-text">
+              You are the <b>master</b> of your <b>destiny,</b> you can <b>influence, direct,</b> and <b>control</b> your own environment. You can make <b>your life</b> what <b>you want it to be.</b>
+            </h4>
+          </div>
         </div>
-        <div class="col-md-9">
-          <h4 class="fw-normal" style="font-size: 1rem;">
-            You are the <b>master</b> of your <b>destiny,</b> you can <b>influence, direct,</b> and <b>control</b> your own environment. You can make <b>your life</b> what <b>you want it to be.</b>
-          </h4>
-          <a class="btn btn-success mt-3" href="myCV.pdf" download="myCV" role="button" style="font-size: 0.9rem;">Download CV</a>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="section">
+        <div class="section-head reveal">
+          <span class="kicker">01 · About</span>
+          <h2>Backend systems that scale, interfaces that feel simple.</h2>
         </div>
-      </div>
-    </div>
+        <div class="about-grid">
+          <div class="glass about-text reveal">
+            <p>
+              I'm a Full Stack Developer with 3+ years of experience building scalable web applications,
+              REST APIs and real-time systems. I work across the stack: <strong>Python (Flask, FastAPI)</strong>
+              and <strong>Node.js (Express.js)</strong> on the backend, and <strong>React.js with Tailwind CSS</strong>
+              on the frontend, with <strong>PostgreSQL</strong> as my primary database.
+            </p>
+            <p>
+              I've built notification systems that send lakhs of medicine reminders a day, a backend that controls
+              many machines at once, and real-time support tooling over WebSockets. I deploy on <strong>AWS</strong>
+              with Docker and CI/CD.
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat glass tilt reveal">
+              <span class="stat-num">3+</span>
+              <span class="stat-label">Years building production systems</span>
+            </div>
+            <div class="stat glass tilt reveal">
+              <span class="stat-num">67%</span>
+              <span class="stat-label">Faster C3 API response: 15s → 5s</span>
+            </div>
+            <div class="stat glass tilt reveal">
+              <span class="stat-num">Lakhs</span>
+              <span class="stat-label">Medicine reminders sent every day</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <!-- Experience -->
+      <section id="experience" class="section">
+        <div class="section-head reveal">
+          <span class="kicker">02 · Experience</span>
+          <h2>Where I've worked</h2>
+        </div>
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="glass tl-card">
+              <div class="tl-top">
+                <div>
+                  <h3>Full Stack Developer</h3>
+                  <p class="company">MargMaker Solutions Private Limited</p>
+                </div>
+                <span class="date">Feb 2026 – Present</span>
+              </div>
+              <ul>
+                <li>Developed microservices-based backend services, including API modules and service-to-service communication.</li>
+                <li>Built REST APIs in Python and Node.js (Express.js) with React.js and Tailwind CSS screens for support workflows.</li>
+                <li>Built background job pipelines that load incoming files into staging and production databases.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="glass tl-card">
+              <div class="tl-top">
+                <div>
+                  <h3>Software Developer</h3>
+                  <p class="company">Caredose Health-Tech Private Limited</p>
+                </div>
+                <span class="date">Aug 2023 – Jan 2026</span>
+              </div>
+              <ul>
+                <li>Developed and maintained RESTful APIs and backend modules using Python, Flask, FastAPI and SQLAlchemy.</li>
+                <li>Implemented authentication, request validation and third-party API integrations across backend services.</li>
+                <li>Deployed backend applications on AWS (EC2, ECS, ECR, Lightsail) with Docker and CI/CD pipelines.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
 
-    
+      <!-- Projects -->
+      <section id="projects" class="section">
+        <div class="section-head reveal">
+          <span class="kicker">03 · Projects</span>
+          <h2>Selected work</h2>
+        </div>
+        <div class="projects">
+          <article class="project glass tilt reveal">
+            <div class="project-glare"></div>
+            <div class="project-head">
+              <span class="project-num">01</span>
+              <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H8l-4 4V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Global Financial Impact: Customer Support System</h3>
+            <p>A customer support system for a US-based life insurance company, integrating Groove APIs across the full ticket lifecycle: creation, assignment and status updates.</p>
+            <ul>
+              <li>Worked with the team on the architecture, including how agent tickets sync with the back office (PostgreSQL and DynamoDB)</li>
+              <li>Built WebSocket-based real-time delivery of ticket updates and AI-generated responses</li>
+              <li>Designed the PostgreSQL schema and moved hierarchy-based Excel reporting into database functions, emailed automatically via Nodemailer</li>
+            </ul>
+            <div class="tags"><span>Python</span><span>Node.js</span><span>React.js</span><span>PostgreSQL</span><span>DynamoDB</span><span>WebSockets</span></div>
+          </article>
+
+          <article class="project glass tilt reveal">
+            <div class="project-glare"></div>
+            <div class="project-head">
+              <span class="project-num">02</span>
+              <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v6M14 9v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Job and Migration Control Service</h3>
+            <p>A separate service that lets admins manually start and stop GFI's background staging jobs, and the migration service that runs after each job.</p>
+            <ul>
+              <li>Manual start and stop control for background staging jobs</li>
+              <li>Extended the same control to the migration service that runs after each job</li>
+              <li>Designed separate registries for jobs and migrations, with semaphores and RabbitMQ as the message queue</li>
+            </ul>
+            <div class="tags"><span>RabbitMQ</span><span>Semaphores</span><span>Background Jobs</span></div>
+          </article>
+
+          <article class="project glass tilt reveal">
+            <div class="project-glare"></div>
+            <div class="project-head">
+              <span class="project-num">03</span>
+              <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="18" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>
+            </div>
+            <h3>Command Control Centre (C3)</h3>
+            <p>A centralized Python backend that controls multiple machines at once, with no fixed limit: it manages machine states, starts and stops machines, and assigns medicine tasks.</p>
+            <ul>
+              <li>Cut C3 API response time from <strong>15s to 5s (about 67% faster)</strong> with PostgreSQL indexes on frequently queried columns and by removing extra loops and repeated queries</li>
+              <li><strong>Dose notification module:</strong> reads schedules from PostgreSQL and sends lakhs of medicine reminders a day to Android and iOS via Firebase Cloud Messaging</li>
+              <li>Deployed on AWS EC2 and Lightsail with CI/CD</li>
+            </ul>
+            <div class="tags"><span>Python</span><span>PostgreSQL</span><span>Firebase FCM</span><span>AWS EC2</span><span>Lightsail</span><span>CI/CD</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="section">
+        <div class="section-head reveal">
+          <span class="kicker">04 · Skills</span>
+          <h2>My toolkit</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="sphere-wrap reveal" aria-hidden="true">
+            <div class="tag-sphere" id="tagSphere">
+              <span>Python</span><span>FastAPI</span><span>Flask</span><span>Node.js</span><span>Express.js</span>
+              <span>React.js</span><span>Tailwind CSS</span><span>JavaScript</span><span>SQL</span><span>PostgreSQL</span>
+              <span>DynamoDB</span><span>MySQL</span><span>SQLAlchemy</span><span>AWS EC2</span><span>ECS</span>
+              <span>ECR</span><span>Lightsail</span><span>S3</span><span>Docker</span><span>CI/CD</span>
+              <span>Git</span><span>Bitbucket</span><span>WebSockets</span><span>REST APIs</span><span>Firebase FCM</span>
+              <span>Groove API</span><span>Nodemailer</span><span>Microservices</span><span>HTML</span><span>CSS</span>
+              <span>Bootstrap</span><span>Background Jobs</span><span>RabbitMQ</span>
+            </div>
+          </div>
+          <div class="skill-groups">
+            <div class="skill-group glass reveal"><h4>Languages</h4><p>Python · JavaScript · SQL</p></div>
+            <div class="skill-group glass reveal"><h4>Backend</h4><p>FastAPI · Flask · Node.js · Express.js · SQLAlchemy · REST APIs · WebSockets · RabbitMQ · Microservices</p></div>
+            <div class="skill-group glass reveal"><h4>Frontend</h4><p>React.js · HTML · CSS · Tailwind CSS · Bootstrap</p></div>
+            <div class="skill-group glass reveal"><h4>Databases</h4><p>PostgreSQL (schema design, indexing, query optimisation) · MySQL · DynamoDB</p></div>
+            <div class="skill-group glass reveal"><h4>Cloud &amp; DevOps</h4><p>AWS (EC2, ECS, ECR, Lightsail, S3) · Docker · CI/CD · Git · Bitbucket</p></div>
+            <div class="skill-group glass reveal"><h4>Integrations</h4><p>Firebase Cloud Messaging · Groove API · Nodemailer</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section id="education" class="section">
+        <div class="section-head reveal">
+          <span class="kicker">05 · Education</span>
+          <h2>Learning path</h2>
+        </div>
+        <div class="edu-grid">
+          <div class="edu glass tilt reveal">
+            <span class="date">2021 – 2023</span>
+            <h3>B.E., Information Technology</h3>
+            <p>Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU), Nagpur</p>
+          </div>
+          <div class="edu glass tilt reveal">
+            <span class="date">2017 – 2020</span>
+            <h3>Diploma, Computer Science &amp; Engineering</h3>
+            <p>Shri Datta Meghe Polytechnic, Nagpur</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section contact">
+        <div class="contact-card glass reveal">
+          <span class="kicker">06 · Contact</span>
+          <h2>Let's build something <span class="grad">great</span> together.</h2>
+          <p>Have a project, a role or an idea in mind? I'd love to hear about it.</p>
+          <div class="contact-links">
+            <a class="btn primary" href="mailto:aniketwakalkar23@gmail.com">Email me</a>
+            <a class="btn ghost" href="https://in.linkedin.com/in/aniket-wakalkar-b8a418160" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn ghost" href="https://github.com/aniWakalkar" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Aniket Wakalkar · Built with HTML, CSS &amp; Three.js</p>
+    </footer>
+
     <!-- Scripts -->
-    <script src="script.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="script.js" defer></script>
   </body>
 </html>
